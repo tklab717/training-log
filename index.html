@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>トレーニング記録</title>
+<!-- ホーム画面追加で全画面アプリ化（iOS Safari） -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="トレ記録">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEmklEQVR4nO3cPXJjRRiG0SsXAZkDqvAacEixEkIWwKJYACEroQjNGkwVgTOyIdKUR2NJ96f7dt+3z0k9Y7e6H3/TI8s6TZ14fHr+1HoNbPP2+nJqvYZmCxBwvhaB7/oFRTyuveKu/kVEzKWacVf7xELmnhphF/+EQmapkmE/lPpE0yRm1inZTZHvDCFTytZpvXlCi5mStva0KWgxU8OWrlaNdyGzl6VXkMUTWszsaWlvi4IWMy0s6W520GKmpbn9FX0eGlqbFbTpTA/mdHg3aDHTk3s93gxazPToVpfu0ES5GrTpTM+u9flh0GLmCD7q1JWDKF8FbTpzJJe9mtBE+SJo05kjet+tCU0UQRPlc9CuGxzZuV8TmiiCJsppmlw3yGFCE0XQRBE0UR7cn0liQhNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRPlm9YLuOeH3/+6+rG/f/lxx5WM5aj7fur1rcBubeilnjf4aI6+711eOZZs6po/z8cS9r27oNduUo+beyQp+95V0Fs3p7fNPYqkfe8qaNiqm6BLfZf3NC2OIG3fuwkaShA0UQRNFEETRdBEqf5aju/++Onqx/79+c/aX55GWp171Ql960HN+TjH1PLcqwU9d9GiztL63KsEvXSxos7Qw7kXD3rtIv/59tfCK2FPa8+vdNSe5SCKoIkiaKIImiiCJkr3v/VdQy+v3d1Dj7/IWtNQQY8U8tn5MY8S9jBXjhFjfm+Uxz9E0KMc5j0j7EN80CMc4hLp+xEfNGOJDjp9Gq2VvC/RQTMeQRNF0EQRNFGigx7lp2NLJe9LdNCMJz7o5Gm0Rvp+xAc9TfmHONcI+zBE0NM0xmHeMsrjH+rlo+dDTf5J2aVRQj4bKuiz0Q55JMNcORiDoIkiaKIImiiCJkrxoNe+mfX3//1WeCXsae35lX7z8yoTeukivZN/hh7OvdqVY+5ixZyl9blXvUPfW7SYM7U89+o/KRTtmFqdu2c5iCJoogiaKIImiqCJ0k3QpV6j7LXOy6TtezdBQwldBb31u7yXKXE0SfveVdDTtH5zetrUI0rZ9+6Cnqblm9Tbph5Vwr6fHp+eP7VexC23fkO7xw1NcdR97z5oWKLLKwesJWiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJ8vD2+nJqvQgoxYQmiqCJImiiPEzTNLlHk+Dt9eVkQhNF0ET5HLRrB0d27teEJoqgifJF0K4dHNH7bk1oonwVtCnNkVz2akIT5cOgTWmO4KNOr05oUdOza326chDlZtCmND261eXdCS1qenKvx1lXDlHTgzkdukMTZXbQpjQtze1v0YQWNS0s6W7xlUPU7Glpb5vifHx6/rTl78M1awfnpv8UmtbUsKWrzc9yiJqStvZUNEZXENYqNRiLPg9tWrNGyW6qBWhac0+NAVh9ogqbSzX/Jd/1iiDuce11HW125xV3vhb/p/ofeDxZi/593mwAAAAASUVORK5CYII=">
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #283548;
+    --line: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #22c55e;
+    --up: #22c55e;
+    --down: #f87171;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg); color: var(--text); padding-bottom: 90px; line-height: 1.5;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10; background: rgba(15,23,42,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    padding: 14px 16px; font-size: 18px; font-weight: 700; text-align: center;
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+  .wrap { padding: 16px; max-width: 640px; margin: 0 auto; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  input, select, textarea {
+    width: 100%; background: var(--card2); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 12px; font-size: 16px; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; }
+  textarea { resize: vertical; min-height: 56px; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .btn {
+    width: 100%; border: none; border-radius: 12px; padding: 14px; font-size: 16px;
+    font-weight: 700; cursor: pointer; color: #04141f; background: var(--accent);
+  }
+  .btn.green { background: var(--accent2); color: #052e16; }
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .btn.sm { width: auto; padding: 8px 14px; font-size: 14px; }
+  .btn.danger { background: transparent; color: var(--down); border: 1px solid var(--line); }
+  .setrow { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .setrow .num { width: 30px; text-align: center; color: var(--muted); font-size: 14px; flex: none; }
+  .setrow input { padding: 10px; }
+  .setrow .x { color: var(--muted); flex: none; }
+  .setrow .del { flex: none; width: 38px; padding: 10px 0; text-align: center; background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--down); cursor: pointer; }
+  .prev {
+    background: var(--card2); border: 1px dashed var(--accent); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; font-size: 14px;
+  }
+  .prev .ttl { color: var(--accent); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+  .pill { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 3px 10px; margin: 2px 4px 2px 0; font-size: 13px; }
+  .tabbar {
+    position: fixed; bottom: 0; left: 0; right: 0; display: flex;
+    background: rgba(15,23,42,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+  }
+  .tabbar { padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar button {
+    flex: 1; background: none; border: none; color: var(--muted); padding: 12px 0 18px;
+    font-size: 12px; cursor: pointer;
+  }
+  .tabbar button .ico { font-size: 20px; display: block; margin-bottom: 2px; }
+  .tabbar button.active { color: var(--accent); }
+  .sess { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .sess .date { font-weight: 700; font-size: 15px; }
+  .sess .cond { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .sess .ex { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .sess .exname { font-weight: 600; color: var(--accent); }
+  .up { color: var(--up); font-weight: 700; }
+  .down { color: var(--down); font-weight: 700; }
+  .same { color: var(--muted); }
+  .hidden { display: none; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .addex { display: flex; gap: 8px; }
+  .addex select { flex: 1; }
+  .seg { display: flex; gap: 6px; margin: 12px 0 4px; }
+  .seg button {
+    flex: 1; background: var(--card2); border: 1px solid var(--line); color: var(--muted);
+    border-radius: 10px; padding: 9px 4px; font-size: 13px; cursor: pointer;
+  }
+  .seg button.active { background: var(--accent); color: #04141f; border-color: var(--accent); font-weight: 700; }
+  .setrow .bodylbl { flex: 1; text-align: center; color: var(--text); background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 0; font-size: 14px; }
+  .setrow .unit { color: var(--muted); flex: none; font-size: 13px; }
+  .setrow select { flex: none; width: auto; padding: 10px 6px; font-size: 14px; }
+  .suggest {
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20;
+    background: var(--card2); border: 1px solid var(--accent); border-radius: 10px;
+    max-height: 240px; overflow-y: auto; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  }
+  .suggest .opt {
+    padding: 12px 14px; font-size: 15px; cursor: pointer; border-bottom: 1px solid var(--line);
+  }
+  .suggest .opt:last-child { border-bottom: none; }
+  .suggest .opt:active, .suggest .opt.hl { background: var(--accent); color: #04141f; }
+  .suggest .opt .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .suggest .opt:active .sub, .suggest .opt.hl .sub { color: #04303f; }
+  .suggest .head { padding: 8px 14px; font-size: 12px; color: var(--muted); }
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--accent2); color: #052e16; padding: 10px 18px; border-radius: 24px;
+    font-weight: 700; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 50;
+  }
+  .toast.show { opacity: 1; }
+  .stat { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat .box { flex: 1; min-width: 90px; background: var(--card2); border-radius: 10px; padding: 12px; text-align: center; }
+  .stat .box .v { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat .box .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== 体格分析 ===== */
+  .eyebrow { font-size: 10px; letter-spacing: .22em; color: #22d3ee; font-weight: 800; margin-bottom: 2px; }
+  .hero {
+    position: relative; overflow: hidden; border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    background: radial-gradient(120% 100% at 0% 0%, rgba(34,211,238,.20), transparent 55%),
+                radial-gradient(90% 90% at 100% 100%, rgba(167,139,250,.16), transparent 60%),
+                linear-gradient(135deg, #111c33, #0b1222);
+    border: 1px solid rgba(56,189,248,.35); box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .hero .top { display: flex; gap: 14px; align-items: center; }
+  .hero .rk { font-size: 26px; font-weight: 900; letter-spacing: .04em; line-height: 1.1; }
+  .hero .lv { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .hero .lv b { color: #fff; font-size: 15px; }
+  .bar { height: 8px; background: #0f172a; border-radius: 8px; overflow: hidden; margin: 8px 0 4px; border: 1px solid var(--line); }
+  .bar i { display: block; height: 100%; border-radius: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .kpi { background: rgba(15,23,42,.75); border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; text-align: center; }
+  .kpi .v { font-size: 20px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  .kpi .v small { font-size: 11px; color: var(--muted); font-weight: 600; margin-left: 1px; }
+  .kpi .l { font-size: 11px; color: var(--muted); }
+  .chead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .chead h2 { margin: 0; }
+  .seg.mini { margin: 0; flex: none; }
+  .seg.mini button { padding: 6px 12px; font-size: 12px; flex: none; }
+  .bodybox {
+    position: relative; border-radius: 14px; padding: 4px 0; text-align: center; border: 1px solid var(--line);
+    background: radial-gradient(55% 45% at 50% 42%, rgba(34,211,238,.13), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(148,163,184,.05) 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(90deg, rgba(148,163,184,.05) 0 1px, transparent 1px 22px), #0b1222;
+  }
+  .bodybox svg { height: 430px; max-width: 100%; display: block; margin: 0 auto; }
+  .bodybox .scan { position: absolute; left: 0; right: 0; height: 2px; top: 0;
+    background: linear-gradient(90deg, transparent, rgba(34,211,238,.8), transparent);
+    animation: scan 3.2s ease-in-out infinite; pointer-events: none; }
+  @keyframes scan { 0% { top: 2%; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { top: 96%; opacity: 0 } }
+  .mus { cursor: pointer; stroke: rgba(2,6,23,.55); stroke-width: .7; transition: opacity .2s; }
+  .mus.sel { stroke: #fff; stroke-width: 1.6; }
+  .legend { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .legend span { font-size: 10px; padding: 2px 7px; border-radius: 10px; color: #0b1222; font-weight: 800; }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .chk input { width: auto; }
+  .pinfo { margin-top: 10px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 10px; color: #0b1222; }
+  .weak { background: var(--card2); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .weak .wh { display: flex; align-items: center; gap: 8px; }
+  .weak .no { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #0b1222; font-weight: 900; display: grid; place-items: center; font-size: 13px; flex: none; }
+  .weak .wn { font-weight: 800; font-size: 16px; flex: 1; }
+  .weak .why { color: var(--muted); font-size: 12px; margin: 6px 0; }
+  .weak .rx { font-size: 13px; background: rgba(15,23,42,.7); border-radius: 10px; padding: 8px 10px; line-height: 1.6; }
+  .weak .rx b { color: #22d3ee; font-size: 16px; }
+  .meter { position: relative; height: 10px; border-radius: 10px; background: linear-gradient(90deg, #38bdf8, #a78bfa); margin: 6px 0 2px; }
+  .meter i { position: absolute; top: -4px; width: 4px; height: 18px; background: #fff; border-radius: 2px; box-shadow: 0 0 8px #fff; transform: translateX(-2px); }
+  .meter em { position: absolute; top: -2px; left: 50%; width: 1px; height: 14px; background: rgba(255,255,255,.35); }
+  .mrow { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .prow { display: grid; grid-template-columns: 78px 1fr 44px; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .prow:first-child { border-top: none; }
+  .prow .pb { height: 8px; background: #0f172a; border-radius: 6px; overflow: hidden; }
+  .prow .pb i { display: block; height: 100%; border-radius: 6px; }
+  .prow .sc { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .prow .sub { grid-column: 2 / 4; color: var(--muted); font-size: 11px; margin-top: -4px; }
+  .demo-banner { background: linear-gradient(90deg, #7c3aed, #0ea5e9); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .demo-banner button { background: rgba(255,255,255,.2); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; }
+  .mapitem { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .mapitem .nm { flex: 1; font-size: 13px; min-width: 0; }
+  .mapitem select { flex: none; width: 52%; padding: 8px; font-size: 13px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  .note { font-size: 11px; color: #64748b; line-height: 1.6; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>💪 トレーニング記録</header>
+
+<!-- ===== 記録タブ ===== -->
+<div id="tab-log" class="wrap">
+  <div class="card">
+    <label>日付</label>
+    <input type="date" id="logDate">
+    <div id="savedToday"></div>
+  </div>
+
+  <div class="card">
+    <label>種目</label>
+    <div class="addex" style="position:relative">
+      <input id="exInput" placeholder="例: ベンチプレス（過去の種目から選択も可）" autocomplete="off">
+      <div id="exSuggest" class="suggest hidden"></div>
+    </div>
+
+    <label style="margin-top:12px">記録方法</label>
+    <div class="seg" id="measureSel">
+      <button data-m="reps" class="active">負荷 × 回数</button>
+      <button data-m="time">負荷 × 時間</button>
+    </div>
+
+    <label style="margin-top:10px">負荷の種類</label>
+    <div class="seg" id="loadSel">
+      <button data-l="weight" class="active">重量 (kg)</button>
+      <button data-l="body">自重</button>
+      <button data-l="speed">速度 (km/h)</button>
+    </div>
+
+    <div id="prevBox"></div>
+
+    <div id="sets" style="margin-top:12px"></div>
+    <button class="btn ghost sm" id="addSet" style="margin-top:4px">＋ セット追加</button>
+
+    <button class="btn green" id="addEx" style="margin-top:14px">この種目を追加</button>
+  </div>
+
+  <div class="card" id="draftCard" style="display:none">
+    <h2>今日の記録（未保存）</h2>
+    <div id="draftList"></div>
+    <label style="margin-top:8px">体調・メモ</label>
+    <textarea id="condition" placeholder="例: 睡眠よし、肩の調子◎"></textarea>
+    <button class="btn" id="saveSession" style="margin-top:12px">💾 今日の記録を保存</button>
+    <button class="btn ghost sm" id="clearDraft" style="margin-top:8px">下書きを破棄</button>
+  </div>
+</div>
+
+<!-- ===== 体格分析タブ ===== -->
+<div id="tab-ana" class="wrap hidden">
+  <div id="anaBody"></div>
+</div>
+
+<!-- ===== 履歴タブ ===== -->
+<div id="tab-hist" class="wrap hidden">
+  <div class="card">
+    <label>種目で絞り込み</label>
+    <select id="filterEx"><option value="">すべて</option></select>
+  </div>
+  <div id="histList"></div>
+</div>
+
+<!-- ===== 統計タブ ===== -->
+<div id="tab-stat" class="wrap hidden">
+  <div class="card">
+    <label>種目を選択</label>
+    <select id="statEx"></select>
+  </div>
+  <div id="statBody"></div>
+</div>
+
+<!-- ===== 設定タブ ===== -->
+<div id="tab-set" class="wrap hidden">
+  <div class="card">
+    <h2>データ管理</h2>
+    <p class="muted">記録はこの端末のブラウザ内に保存されます。バックアップや機種変更時はエクスポートしてください。</p>
+    <button class="btn ghost" id="exportBtn" style="margin-top:8px">⬇️ データをエクスポート（JSON）</button>
+    <label style="margin-top:14px">インポート（JSONファイル）</label>
+    <input type="file" id="importFile" accept="application/json">
+  </div>
+  <div class="card">
+    <h2>全消去</h2>
+    <button class="btn danger" id="wipeBtn">すべての記録を削除</button>
+  </div>
+  <p class="muted" style="text-align:center">バージョン: <span id="buildLabel"></span></p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== タブバー ===== -->
+<div class="tabbar">
+  <button data-tab="log" class="active"><span class="ico">📝</span>記録</button>
+  <button data-tab="ana"><span class="ico">🧬</span>体格</button>
+  <button data-tab="hist"><span class="ico">📚</span>履歴</button>
+  <button data-tab="stat"><span class="ico">📈</span>統計</button>
+  <button data-tab="set"><span class="ico">⚙️</span>設定</button>
+</div>
+
+<script>
+const BUILD = "2026-06-14 16:33";       // デプロイ時に refresh-deploy.py が日時へ自動置換
+const KEY = 'trainingLog.v1';
+let db = load();           // { sessions: [...] }
+let draft = [];            // 今日追加した種目 [{name, measure, load, sets}]
+let curMeasure = 'reps';   // 記録方法: 'reps' | 'time'
+let curLoad = 'weight';    // 負荷: 'weight'(kg) | 'body'(自重) | 'speed'(km/h)
+let curTimeUnit = 'sec';   // 時間の入力単位: 'sec'(秒) | 'min'(分)
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { sessions: [] }; }
+  catch { return { sessions: [] }; }
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+function $(id) { return document.getElementById(id); }
+function todayStr() {
+  const d = new Date(); const z = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+// ---- 記録方法・負荷のヘルパー（旧データ互換）----
+// 記録方法: 'reps' | 'time'（旧 'time' は時間、それ以外は回数）
+function exMeasure(e){ return e.measure === 'time' ? 'time' : 'reps'; }
+// 負荷種類: 'weight' | 'body' | 'speed'
+function exLoad(e){
+  if (e.load === 'weight' || e.load === 'body' || e.load === 'speed') return e.load;
+  if (e.measure === 'rep' || e.measure === 'time') return 'body'; // 旧 自重(回数)/時間 は自重扱い
+  return 'weight';                                                // 旧 重量×回数
+}
+function sV(s){ return s.v ?? s.w ?? 0; }  // 負荷の数値（kg または km/h）
+function sR(s){ return s.r ?? 0; }         // 回数
+function sSec(s){ return s.sec ?? 0; }     // 秒
+
+function fmtSec(s){ s = Math.round(s); const m = Math.floor(s/60), x = s%60;
+  return m ? `${m}分${x ? x+'秒' : ''}` : `${x}秒`; }
+function loadStr(e, s){ const l = exLoad(e);
+  return l === 'body' ? '自重' : (l === 'speed' ? `${sV(s)}km/h` : `${sV(s)}kg`); }
+function amtStr(e, s){ return exMeasure(e) === 'time' ? fmtSec(sSec(s)) : `${sR(s)}回`; }
+function setPill(e, s){ return `${loadStr(e,s)} × ${amtStr(e,s)}`; }
+function setsPills(e){ return e.sets.map(s => `<span class="pill">${setPill(e,s)}</span>`).join(''); }
+
+// 主要指標（ベスト）
+function bestVal(e){ const l = exLoad(e), m = exMeasure(e);
+  if (l === 'weight' || l === 'speed') return Math.max(...e.sets.map(sV));
+  return m === 'time' ? Math.max(...e.sets.map(sSec)) : Math.max(...e.sets.map(sR)); }
+function bestFmt(e, v){ const l = exLoad(e), m = exMeasure(e);
+  if (l === 'weight') return `${Math.round(v*10)/10}kg`;
+  if (l === 'speed')  return `${Math.round(v*10)/10}km/h`;
+  return m === 'time' ? fmtSec(v) : `${v}回`; }
+function bestName(e){ const l = exLoad(e), m = exMeasure(e);
+  if (l === 'weight') return '重量';
+  if (l === 'speed')  return '速度';
+  return m === 'time' ? '最長' : '回数'; }
+// ボリューム（量／距離）
+function volVal(e){ const l = exLoad(e), m = exMeasure(e);
+  if (l === 'speed' && m === 'time') return e.sets.reduce((a,s)=>a+sV(s)*sSec(s)/3600, 0); // 距離km
+  if (l === 'weight' && m === 'reps') return e.sets.reduce((a,s)=>a+sV(s)*sR(s), 0);        // 総挙上量kg
+  return m === 'time' ? e.sets.reduce((a,s)=>a+sSec(s),0) : e.sets.reduce((a,s)=>a+sR(s),0); }
+function volFmt(e, v){ const l = exLoad(e), m = exMeasure(e);
+  if (l === 'speed' && m === 'time') return `${Math.round(v*100)/100}km`;
+  if (l === 'weight' && m === 'reps') return `${Math.round(v)}kg`;
+  return m === 'time' ? fmtSec(v) : `${Math.round(v)}回`; }
+function volName(e){ return (exLoad(e) === 'speed' && exMeasure(e) === 'time') ? '距離' : '量'; }
+function metricShort(e){ const l = exLoad(e), m = exMeasure(e), v = bestVal(e);
+  if (l === 'weight') return `最大${Math.round(v*10)/10}kg`;
+  if (l === 'speed')  return `最高${Math.round(v*10)/10}km/h`;
+  return m === 'time' ? `最長${fmtSec(v)}` : `最大${v}回`; }
+
+// 全種目名（重複なし、新しい順）
+function allExercises() {
+  const seen = new Set(); const out = [];
+  for (const s of [...db.sessions].reverse())
+    for (const e of s.exercises)
+      if (!seen.has(e.name)) { seen.add(e.name); out.push(e.name); }
+  return out;
+}
+// 直近の記録（記録方法・負荷つき）
+function lastRecord(name) {
+  for (const s of [...db.sessions].sort((a,b)=>b.date.localeCompare(a.date)))
+    for (const e of s.exercises)
+      if (e.name === name) return { date: s.date, sets: e.sets, measure: exMeasure(e), load: exLoad(e) };
+  return null;
+}
+
+// ---- 記録方法・負荷の切替 ----
+function setMeasure(m) { curMeasure = m;
+  document.querySelectorAll('#measureSel button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+  resetRows(); }
+function setLoad(l) { curLoad = l;
+  document.querySelectorAll('#loadSel button').forEach(b => b.classList.toggle('active', b.dataset.l === l));
+  resetRows(); }
+function resetRows() { $('sets').innerHTML = ''; addSetRow(); addSetRow(); addSetRow(); }
+
+// ---- セット入力UI（記録方法・負荷に応じて入力欄を切替）----
+function addSetRow(vals = {}) {
+  const wrap = $('sets'); const idx = wrap.children.length + 1;
+  const div = document.createElement('div'); div.className = 'setrow';
+  let loadInput;
+  if (curLoad === 'weight') loadInput = `<input type="number" inputmode="decimal" placeholder="重量kg" class="v" value="${vals.v ?? ''}">`;
+  else if (curLoad === 'speed') loadInput = `<input type="number" inputmode="decimal" placeholder="速度km/h" class="v" value="${vals.v ?? ''}">`;
+  else loadInput = `<span class="bodylbl">自重</span>`;
+  let amtInput;
+  if (curMeasure === 'time')
+    amtInput = `<input type="number" inputmode="decimal" placeholder="時間" class="t" value="${vals.t ?? ''}">
+      <select class="tu">
+        <option value="sec"${curTimeUnit==='sec'?' selected':''}>秒</option>
+        <option value="min"${curTimeUnit==='min'?' selected':''}>分</option>
+      </select>`;
+  else
+    amtInput = `<input type="number" inputmode="numeric" placeholder="回数" class="r" value="${vals.r ?? ''}"><span class="unit">回</span>`;
+  div.innerHTML = `<span class="num">${idx}</span>${loadInput}<span class="x">×</span>${amtInput}<button class="del">✕</button>`;
+  div.querySelector('.del').onclick = () => { div.remove(); renumber(); };
+  const tu = div.querySelector('.tu');
+  if (tu) tu.onchange = () => { curTimeUnit = tu.value; }; // 選んだ単位を次の行の既定にする
+  wrap.appendChild(div);
+}
+function renumber() {
+  [...$('sets').children].forEach((d,i) => d.querySelector('.num').textContent = i+1);
+}
+function readSets() {
+  return [...$('sets').children].map(d => {
+    const set = {};
+    if (curLoad === 'weight' || curLoad === 'speed') set.v = parseFloat(d.querySelector('.v').value) || 0;
+    if (curMeasure === 'time') {
+      const val = parseFloat(d.querySelector('.t').value) || 0;
+      const unit = d.querySelector('.tu').value;
+      set.sec = Math.round(unit === 'min' ? val*60 : val);
+    } else {
+      set.r = parseInt(d.querySelector('.r').value) || 0;
+    }
+    return set;
+  }).filter(s => curMeasure === 'time' ? s.sec > 0 : s.r > 0);
+}
+
+// ---- 前回記録の表示 ----
+function showPrev() {
+  const name = $('exInput').value.trim(); const box = $('prevBox');
+  if (!name) { box.innerHTML = ''; return; }
+  const rec = lastRecord(name);
+  if (!rec) { box.innerHTML = `<div class="prev"><div class="ttl">前回の記録</div>初めての種目です。がんばって！</div>`; return; }
+  const pills = rec.sets.map(s => `<span class="pill">${setPill(rec,s)}</span>`).join('');
+  box.innerHTML = `<div class="prev">
+    <div class="ttl">前回の記録（${rec.date}）</div>
+    ${pills}
+    <div class="muted" style="margin-top:6px">${metricShort(rec)} / 目安: 同じか少し上を狙う</div>
+  </div>`;
+}
+
+// ---- 種目を下書きに追加 ----
+function addExerciseToDraft() {
+  const name = $('exInput').value.trim();
+  const sets = readSets();
+  if (!name) { toast('種目名を入力'); return; }
+  if (!sets.length) { toast(curMeasure === 'time' ? '時間を入力' : '回数を入力'); return; }
+  draft.push({ name, measure: curMeasure, load: curLoad, sets });
+  $('exInput').value = ''; $('prevBox').innerHTML = '';
+  resetRows(); renderDraft(); toast('追加しました');
+}
+
+// ---- 選んだ日付に保存済みの内容 ----
+function renderSavedToday() {
+  const date = $('logDate').value || todayStr();
+  const box = $('savedToday');
+  const sess = db.sessions.find(s => s.date === date);
+  if (!sess || !sess.exercises.length) {
+    box.innerHTML = `<div class="muted" style="margin-top:8px">この日の記録はまだありません</div>`;
+    return;
+  }
+  const items = sess.exercises.map((e,i) => {
+    const pills = setsPills(e);
+    return `<div style="display:flex;justify-content:space-between;align-items:start;padding:8px 0;border-top:1px solid var(--line)">
+      <div style="flex:1"><span class="exname">${e.name}</span><div style="margin-top:4px">${pills}</div></div>
+      <button class="del" data-i="${i}" style="width:30px;height:30px;border:1px solid var(--line);background:transparent;color:var(--down);border-radius:8px;cursor:pointer;flex:none">✕</button>
+    </div>`;
+  }).join('');
+  box.innerHTML = `<div class="prev" style="border-style:solid;margin-top:10px;margin-bottom:0">
+    <div class="ttl">✅ この日の記録済み（${sess.exercises.length}種目）</div>
+    ${items}
+    ${sess.condition?`<div class="muted" style="margin-top:6px">📝 ${sess.condition}</div>`:''}
+  </div>`;
+  box.querySelectorAll('.del').forEach(b => b.onclick = () => {
+    if (!confirm('この種目を記録から削除しますか？')) return;
+    sess.exercises.splice(+b.dataset.i,1);
+    if (!sess.exercises.length) db.sessions = db.sessions.filter(s => s !== sess);
+    save(); renderSavedToday(); refreshAll();
+  });
+}
+
+function renderDraft() {
+  const card = $('draftCard'); const list = $('draftList');
+  if (!draft.length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  list.innerHTML = draft.map((e,i) => `
+    <div class="sess" style="margin-bottom:8px;background:var(--card2)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="exname">${e.name}</span>
+        <button class="del" data-i="${i}" style="width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--down);border-radius:8px;cursor:pointer">✕</button>
+      </div>
+      <div style="margin-top:6px">${setsPills(e)}</div>
+    </div>`).join('');
+  list.querySelectorAll('.del').forEach(b => b.onclick = () => {
+    draft.splice(+b.dataset.i,1); renderDraft();
+  });
+}
+
+// ---- セッション保存 ----
+function saveSession() {
+  if (!draft.length) { toast('追加された種目がありません'); return; }
+  const date = $('logDate').value || todayStr();
+  const cond = $('condition').value.trim();
+  let sess = db.sessions.find(s => s.date === date);
+  if (sess) {
+    sess.exercises.push(...draft);
+    if (cond) sess.condition = cond;
+  } else {
+    db.sessions.push({ date, condition: cond, exercises: [...draft] });
+  }
+  save();
+  draft = []; $('condition').value = '';
+  renderDraft(); refreshAll();
+  toast('保存しました 🎉');
+}
+
+// ---- 履歴 ----
+function renderHist() {
+  const filter = $('filterEx').value;
+  const sessions = [...db.sessions].sort((a,b)=>b.date.localeCompare(a.date));
+  const list = $('histList');
+  if (!sessions.length) { list.innerHTML = `<div class="empty">まだ記録がありません</div>`; return; }
+  list.innerHTML = sessions.map(s => {
+    const exs = s.exercises.filter(e => !filter || e.name === filter);
+    if (!exs.length) return '';
+    const exHtml = exs.map(e => {
+      const pills = setsPills(e);
+      const cmp = compareToPrev(s.date, e);
+      return `<div class="ex"><span class="exname">${e.name}</span> ${cmp}<div style="margin-top:4px">${pills}</div></div>`;
+    }).join('');
+    return `<div class="sess">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div><div class="date">${fmtDate(s.date)}</div>${s.condition?`<div class="cond">📝 ${s.condition}</div>`:''}</div>
+        <button class="del" data-date="${s.date}" style="width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--down);border-radius:8px;cursor:pointer">✕</button>
+      </div>
+      ${exHtml}</div>`;
+  }).join('');
+  list.querySelectorAll('.del').forEach(b => b.onclick = () => {
+    if (confirm('この日の記録を削除しますか？')) {
+      db.sessions = db.sessions.filter(s => s.date !== b.dataset.date);
+      save(); refreshAll();
+    }
+  });
+}
+function fmtDate(d) {
+  const wd = ['日','月','火','水','木','金','土'];
+  const dt = new Date(d + 'T00:00');
+  return `${d}（${wd[dt.getDay()]}）`;
+}
+// その種目の、当該日付より前の最新記録と比較
+function compareToPrev(date, e) {
+  const name = e.name;
+  let prev = null;
+  for (const s of [...db.sessions].sort((a,b)=>b.date.localeCompare(a.date))) {
+    if (s.date >= date) continue;
+    const p = s.exercises.find(x => x.name === name);
+    if (p) { prev = p; break; }
+  }
+  if (!prev) return `<span class="muted">（初回）</span>`;
+  if (exMeasure(prev) !== exMeasure(e) || exLoad(prev) !== exLoad(e))
+    return `<span class="muted">（記録方法が前回と異なるため比較なし）</span>`;
+  const bn = bestVal(e), bp = bestVal(prev), vn = volVal(e), vp = volVal(prev);
+  let parts = [];
+  if (bn > bp) parts.push(`<span class="up">▲${bestName(e)}+${bestFmt(e, bn-bp)}</span>`);
+  else if (bn < bp) parts.push(`<span class="down">▼${bestName(e)}-${bestFmt(e, bp-bn)}</span>`);
+  if (vn > vp) parts.push(`<span class="up">▲${volName(e)}+${volFmt(e, vn-vp)}</span>`);
+  else if (vn < vp) parts.push(`<span class="down">▼${volName(e)}-${volFmt(e, vp-vn)}</span>`);
+  if (!parts.length) parts.push(`<span class="same">＝前回維持</span>`);
+  return parts.join(' ');
+}
+
+// ---- 統計 ----
+function renderStat() {
+  const name = $('statEx').value;
+  const body = $('statBody');
+  if (!name) { body.innerHTML = `<div class="empty">種目を選択してください</div>`; return; }
+  const points = []; let refE = null;
+  for (const s of [...db.sessions].sort((a,b)=>a.date.localeCompare(b.date))) {
+    const e = s.exercises.find(x => x.name === name);
+    if (e) { refE = e; points.push({ date: s.date, max: bestVal(e), vol: volVal(e) }); }
+  }
+  if (!points.length) { body.innerHTML = `<div class="empty">記録なし</div>`; return; }
+  const best = Math.max(...points.map(p=>p.max));
+  const last = points[points.length-1];
+  const first = points[0];
+  const growth = last.max - first.max;
+  const isTime = exMeasure(refE) === 'time';
+  const gfmt = v => (v>=0?'+':'-') + bestFmt(refE, Math.abs(v));
+  body.innerHTML = `
+    <div class="card stat">
+      <div class="box"><div class="v">${bestFmt(refE,best)}</div><div class="l">自己ベスト(${bestName(refE)})</div></div>
+      <div class="box"><div class="v">${bestFmt(refE,last.max)}</div><div class="l">直近</div></div>
+      <div class="box"><div class="v">${gfmt(growth)}</div><div class="l">初回比</div></div>
+      <div class="box"><div class="v">${points.length}</div><div class="l">実施回数</div></div>
+    </div>
+    <div class="card">
+      <h2>${bestName(refE)}の推移</h2>
+      ${sparkline(points, isTime)}
+    </div>`;
+}
+function sparkline(points, isTime) {
+  const W=300,H=120,pad=24;
+  const maxV = Math.max(...points.map(p=>p.max));
+  const minV = Math.min(...points.map(p=>p.max));
+  const span = maxV-minV || 1;
+  const x = i => pad + (points.length>1 ? i/(points.length-1)*(W-pad*2) : 0);
+  const y = v => H-pad - (v-minV)/span*(H-pad*2);
+  const path = points.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.max).toFixed(1)}`).join(' ');
+  const dots = points.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p.max).toFixed(1)}" r="3" fill="#38bdf8"/>`).join('');
+  const labels = points.map((p,i)=> (points.length<=6||i===0||i===points.length-1) ?
+    `<text x="${x(i).toFixed(1)}" y="${H-6}" fill="#94a3b8" font-size="9" text-anchor="middle">${p.date.slice(5)}</text>`:'').join('');
+  const al = v => isTime ? Math.round(v)+'s' : v;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <text x="2" y="${y(maxV).toFixed(1)+3}" fill="#64748b" font-size="9">${al(maxV)}</text>
+    <text x="2" y="${y(minV).toFixed(1)+3}" fill="#64748b" font-size="9">${al(minV)}</text>
+    <path d="${path}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    ${dots}${labels}
+  </svg>`;
+}
+
+// ---- 種目候補ドロップダウン ----
+function openSuggest() {
+  const box = $('exSuggest');
+  const q = $('exInput').value.trim().toLowerCase();
+  const exs = allExercises();
+  if (!exs.length) { box.classList.add('hidden'); return; }
+  const matched = q ? exs.filter(n => n.toLowerCase().includes(q)) : exs;
+  if (!matched.length) { box.classList.add('hidden'); return; }
+  const head = q ? `「${$('exInput').value.trim()}」に一致 (${matched.length})` : `過去の種目から選択 (${matched.length})`;
+  box.innerHTML = `<div class="head">${head}</div>` + matched.map(n => {
+    const rec = lastRecord(n);
+    const sub = rec ? `前回 ${rec.date.slice(5)}・${metricShort(rec)}` : '';
+    return `<div class="opt" data-name="${n}">${n}${sub?`<div class="sub">${sub}</div>`:''}</div>`;
+  }).join('');
+  box.querySelectorAll('.opt').forEach(o => o.onmousedown = ev => {
+    ev.preventDefault();
+    $('exInput').value = o.dataset.name;
+    const rec = lastRecord(o.dataset.name);
+    if (rec) { setMeasure(rec.measure); setLoad(rec.load); } // 過去の種目はその記録方法・負荷に自動で合わせる
+    closeSuggest(); showPrev();
+  });
+  box.classList.remove('hidden');
+}
+function closeSuggest() { $('exSuggest').classList.add('hidden'); }
+
+// ---- セレクト類の更新 ----
+function refreshSelectors() {
+  const exs = allExercises();
+  const cur = $('filterEx').value;
+  $('filterEx').innerHTML = `<option value="">すべて</option>` + exs.map(n=>`<option value="${n}">${n}</option>`).join('');
+  $('filterEx').value = cur;
+  const curS = $('statEx').value;
+  $('statEx').innerHTML = `<option value="">選択...</option>` + exs.map(n=>`<option value="${n}">${n}</option>`).join('');
+  $('statEx').value = curS;
+}
+function refreshAll() { refreshSelectors(); renderHist(); renderStat(); renderSavedToday(); renderAnalysis(); }
+
+// ---- タブ切替 ----
+function switchTab(name) {
+  ['log','ana','hist','stat','set'].forEach(t => $('tab-'+t).classList.toggle('hidden', t!==name));
+  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab===name));
+  window.scrollTo(0, 0);
+  if (name==='ana') renderAnalysis();
+  if (name==='hist') renderHist();
+  if (name==='stat') renderStat();
+}
+
+// ---- エクスポート/インポート ----
+function exportData() {
+  const blob = new Blob([JSON.stringify(db,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `training-log-${todayStr()}.json`;
+  a.click();
+}
+function importData(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const d = JSON.parse(fr.result);
+      if (!d.sessions) throw 0;
+      db = d; save(); refreshAll(); toast('インポート完了');
+    } catch { toast('ファイルが読めません'); }
+  };
+  fr.readAsText(file);
+}
+
+// =====================================================================
+// ===== 体格分析：種目×重量 → 部位スコア → 推定筋肉量・体格イメージ =====
+// =====================================================================
+const PARTS = [
+  { k:'chest',    n:'胸',         w:.12 },
+  { k:'back',     n:'背中',       w:.18 },
+  { k:'shoulder', n:'肩',         w:.10 },
+  { k:'biceps',   n:'腕(二頭)',   w:.06 },
+  { k:'triceps',  n:'腕(三頭)',   w:.07 },
+  { k:'quads',    n:'脚(前もも)', w:.20 },
+  { k:'hams',     n:'脚(裏・尻)', w:.15 },
+  { k:'core',     n:'体幹',       w:.12 },
+];
+const PN = Object.fromEntries(PARTS.map(p => [p.k, p.n]));
+const LOWER = new Set(['quads','hams']);
+const RANKS = [
+  { min:0,   n:'ルーキー', c:'#ef4444' },
+  { min:20,  n:'ビギナー', c:'#f97316' },
+  { min:40,  n:'ノービス', c:'#facc15' },
+  { min:60,  n:'中級者',   c:'#22c55e' },
+  { min:80,  n:'上級者',   c:'#22d3ee' },
+  { min:100, n:'エリート', c:'#a78bfa' },
+];
+function rankOf(s){ let r = RANKS[0]; for (const x of RANKS) if (s >= x.min) r = x; return r; }
+function nextRank(s){ return RANKS.find(x => x.min > s) || null; }
+function colOf(s){ return s == null ? '#475569' : rankOf(s).c; }
+
+// 種目辞書（上から順にキーワード一致）。std = 男性の [ビギナー, ノービス, 中級, 上級, エリート]
+// mode 'w': 推定1RM ÷ 体重 / 'reps': 回数 / 'time': 秒。ダンベル種目は片手の重量。
+const EX_DB = [
+  { id:'lunge',     label:'ランジ/ブルガリアン',      kw:['ブルガリアン','ランジ','スプリット','ステップアップ'], part:'quads', mode:'w', std:[.3,.6,.9,1.25,1.6], bw:[5,12,20,30,45], sec:{hams:.6} },
+  { id:'lat_raise', label:'サイドレイズ',             kw:['サイドレイズ','ラテラル','フロントレイズ'], part:'shoulder', mode:'w', std:[.05,.1,.18,.28,.4] },
+  { id:'rear_delt', label:'リアデルト',               kw:['リア','フェイスプル'], part:'shoulder', mode:'w', std:[.1,.2,.35,.5,.7], sec:{back:.4} },
+  { id:'leg_curl',  label:'レッグカール',             kw:['レッグカール'], part:'hams', mode:'w', std:[.4,.6,.85,1.15,1.5] },
+  { id:'leg_ext',   label:'レッグエクステンション',   kw:['レッグエクステンション','レッグエクス'], part:'quads', mode:'w', std:[.5,.8,1.15,1.6,2.1] },
+  { id:'leg_press', label:'レッグプレス',             kw:['レッグプレス'], part:'quads', mode:'w', std:[1.0,2.0,3.0,4.25,5.5], sec:{hams:.5} },
+  { id:'leg_raise', label:'レッグレイズ',             kw:['レッグレイズ','ハンギング'], part:'core', mode:'reps', std:[3,10,20,30,45] },
+  { id:'back_ext',  label:'バックエクステンション',   kw:['バックエクステンション','ハイパーエクステンション','背筋'], part:'core', mode:'reps', std:[5,15,25,40,55], wstd:[.1,.25,.4,.6,.8], sec:{hams:.4} },
+  { id:'close_bp',  label:'ナローベンチ',             kw:['ナロー','クローズ'], part:'triceps', mode:'w', std:[.4,.65,.9,1.3,1.7], sec:{chest:.6} },
+  { id:'tri',       label:'三頭種目(プッシュダウン等)', kw:['プッシュダウン','トライセプス','フレンチ','スカル','キックバック','エクステンション'], part:'triceps', mode:'w', std:[.2,.4,.6,.85,1.1] },
+  { id:'db_curl',   label:'ダンベルカール',           kw:['ダンベルカール','ハンマー','インクラインカール','コンセントレーション'], part:'biceps', mode:'w', std:[.1,.15,.25,.37,.5] },
+  { id:'curl',      label:'カール(バーベル/ケーブル)', kw:['カール','curl'], part:'biceps', mode:'w', std:[.2,.4,.6,.85,1.15] },
+  { id:'rdl',       label:'ルーマニアンデッドリフト', kw:['ルーマニアン','rdl','スティッフ'], part:'hams', mode:'w', std:[.75,1.1,1.5,2.0,2.5], sec:{back:.5,core:.4} },
+  { id:'deadlift',  label:'デッドリフト',             kw:['デッド','deadlift'], part:'hams', mode:'w', std:[1.0,1.5,2.0,2.5,3.0], sec:{back:.8,quads:.5,core:.6} },
+  { id:'hip_thrust',label:'ヒップスラスト',           kw:['ヒップスラスト','ヒップリフト','グルート'], part:'hams', mode:'w', std:[.5,1.0,1.5,2.25,3.0], bw:[10,25,40,60,80] },
+  { id:'squat',     label:'スクワット',               kw:['スクワット','squat','ハック'], part:'quads', mode:'w', std:[.75,1.25,1.5,2.25,2.75], bw:[10,25,45,70,100], sec:{hams:.6,core:.4} },
+  { id:'calf',      label:'カーフレイズ',             kw:['カーフ'], part:'quads', pf:.5, mode:'w', std:[.75,1.25,1.75,2.5,3.25], bw:[10,20,35,50,70] },
+  { id:'db_sh',     label:'ダンベルショルダープレス', kw:['ダンベルショルダー','アーノルド'], part:'shoulder', mode:'w', std:[.15,.25,.4,.55,.75], sec:{triceps:.5} },
+  { id:'ohp',       label:'ショルダープレス',         kw:['ショルダー','オーバーヘッド','ohp','ミリタリー'], part:'shoulder', mode:'w', std:[.35,.55,.75,1.0,1.35], sec:{triceps:.5} },
+  { id:'fly',       label:'フライ/ペックデック',      kw:['フライ','ペック','バタフライ','クロスオーバー'], part:'chest', mode:'w', std:[.3,.6,.9,1.3,1.7] },
+  { id:'db_press',  label:'ダンベルプレス',           kw:['ダンベルプレス','ダンベルベンチ','インクラインダンベル'], part:'chest', mode:'w', std:[.2,.35,.5,.75,1.0], sec:{shoulder:.5,triceps:.5} },
+  { id:'chest_press',label:'チェストプレス',          kw:['チェストプレス','チェスト'], part:'chest', mode:'w', std:[.5,.75,1.0,1.4,1.8], sec:{shoulder:.4,triceps:.5} },
+  { id:'bench',     label:'ベンチプレス',             kw:['ベンチ','bench'], part:'chest', mode:'w', std:[.5,.75,1.0,1.5,2.0], sec:{shoulder:.5,triceps:.6} },
+  { id:'pushup',    label:'腕立て伏せ',               kw:['腕立て','プッシュアップ','push'], part:'chest', mode:'reps', std:[3,10,25,45,65], sec:{triceps:.6,shoulder:.4} },
+  { id:'dips',      label:'ディップス',               kw:['ディップ'], part:'triceps', mode:'reps', std:[2,6,15,25,40], sec:{chest:.6} },
+  { id:'pullup',    label:'懸垂',                     kw:['懸垂','チンニング','プルアップ','チンアップ'], part:'back', mode:'reps', std:[1,3,10,18,25], sec:{biceps:.6} },
+  { id:'pulldown',  label:'ラットプルダウン',         kw:['ラット','プルダウン'], part:'back', mode:'w', std:[.5,.75,1.0,1.25,1.5], sec:{biceps:.5} },
+  { id:'ab_mc',     label:'アブドミナル(マシン)',     kw:['アブドミナル','腹筋マシン','アブクランチ','トーソ'], part:'core', mode:'w', std:[.3,.6,.9,1.2,1.5] },
+  { id:'abs',       label:'腹筋(クランチ等)',         kw:['腹筋','クランチ','シットアップ','ローラー'], part:'core', mode:'reps', std:[5,15,30,50,75] },
+  { id:'plank',     label:'プランク',                 kw:['プランク'], part:'core', mode:'time', std:[20,45,90,150,240] },
+  { id:'db_row',    label:'ワンハンドロー',           kw:['ワンハンド','ダンベルロー'], part:'back', mode:'w', std:[.25,.4,.6,.85,1.1], sec:{biceps:.4} },
+  { id:'row',       label:'ロウ(バーベル/ケーブル/マシン)', kw:['ロウ','ロー','row'], part:'back', mode:'w', std:[.5,.75,1.0,1.35,1.75], sec:{biceps:.4} },
+  { id:'shrug',     label:'シュラッグ',               kw:['シュラッグ'], part:'back', pf:.5, mode:'w', std:[.5,1.0,1.5,2.0,2.5] },
+];
+const EXI = Object.fromEntries(EX_DB.map(d => [d.id, d]));
+// 部位ごとの「まずはこれ」種目
+const DEFAULT_EX = { chest:'bench', back:'pulldown', shoulder:'ohp', biceps:'db_curl', triceps:'tri', quads:'leg_press', hams:'leg_curl', core:'ab_mc' };
+
+function classify(name, map){
+  const m = map && map[name];
+  if (m === 'none') return null;
+  if (m && EXI[m]) return m;
+  const s = name.toLowerCase();
+  for (const d of EX_DB) if (d.kw.some(k => s.includes(k.toLowerCase()))) return d.id;
+  return null;
+}
+function epley(w, r){ r = Math.min(r, 20); return r <= 1 ? w : w * (1 + r/30); }
+function stdScore(x, s){
+  if (!(x > 0)) return 0;
+  if (x < s[0]) return 20 * x / s[0];
+  for (let i = 0; i < 4; i++) if (x < s[i+1]) return 20*(i+1) + 20*(x - s[i])/(s[i+1] - s[i]);
+  return 100;
+}
+function stdInv(score, s){
+  if (score <= 20) return s[0] * score / 20;
+  const i = Math.min(3, Math.floor(score/20) - 1);
+  return s[i] + (s[i+1] - s[i]) * (score - 20*(i+1)) / 20;
+}
+// 女性は基準を調整（上半身の筋力差を大きめに）
+function adjStd(std, part, kind, sex){
+  if (sex !== 'f') return std;
+  const f = kind === 'time' ? 0.9 : part === 'core' ? 0.85 : LOWER.has(part) ? (kind === 'reps' ? 0.9 : 0.72) : (kind === 'reps' ? 0.45 : 0.6);
+  return std.map(v => v * f);
+}
+// 1種目1日分の評価
+function evalEntry(e, d, bw, sex){
+  const L = exLoad(e), M = exMeasure(e);
+  if (L === 'speed' || !e.sets.length) return null;
+  let x, std, kind, rm = null;
+  if (M === 'time') { x = Math.max(...e.sets.map(sSec)); std = d.mode === 'time' ? d.std : [20,45,90,150,240]; kind = 'time'; }
+  else if (L === 'weight') {
+    if (d.mode === 'w') { rm = Math.max(...e.sets.map(s => epley(sV(s), sR(s)))); x = rm / bw; std = d.std; kind = 'w'; }
+    else if (d.wstd)    { rm = Math.max(...e.sets.map(s => epley(sV(s), sR(s)))); x = rm / bw; std = d.wstd; kind = 'w'; }
+    else { x = Math.max(...e.sets.map(s => sR(s) * (bw + sV(s)) / bw)); std = d.std; kind = 'reps'; } // 加重の自重種目
+  } else { x = Math.max(...e.sets.map(sR)); std = d.mode === 'reps' ? d.std : (d.bw || [3,10,20,35,50]); kind = 'reps'; }
+  std = adjStd(std, d.part, kind, sex);
+  return { score: stdScore(x, std), x, std, kind, rm };
+}
+function addDays(ds, n){ const d = new Date(ds + 'T00:00'); d.setDate(d.getDate() + n);
+  const z = v => String(v).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+
+function analyze(data, prof, endDate){
+  const bw = +prof.weight || 70, h = (+prof.height || 170) / 100, sex = prof.sex === 'f' ? 'f' : 'm';
+  const sessions = data.sessions.filter(s => !endDate || s.date <= endDate).sort((a,b) => a.date.localeCompare(b.date));
+  if (!sessions.length) return null;
+  const last = endDate || sessions[sessions.length-1].date;
+  const d90 = addDays(last, -90), d28 = addDays(last, -28);
+  const recs = {}, unknown = new Set(), vol = Object.fromEntries(PARTS.map(p => [p.k, 0]));
+  for (const s of sessions) for (const e of s.exercises) {
+    const id = classify(e.name, data.exMap);
+    if (!id) { if (exLoad(e) !== 'speed') unknown.add(e.name); continue; }
+    const d = EXI[id], r = evalEntry(e, d, bw, sex);
+    if (!r) continue;
+    const rec = recs[e.name] || (recs[e.name] = { name:e.name, d, best:null, old:null, last:s.date, n:0 });
+    rec.n++; rec.last = s.date;
+    const slot = s.date >= d90 ? 'best' : 'old';
+    if (!rec[slot] || r.score >= rec[slot].score) rec[slot] = { ...r, date: s.date };
+    if (s.date > d28) {
+      vol[d.part] += e.sets.length * (d.pf ?? 1);
+      for (const k in (d.sec || {})) vol[k] += e.sets.length * 0.5;
+    }
+  }
+  const score = {}, driver = {}, prim = {};
+  for (const rec of Object.values(recs)) {
+    const eff = rec.best || (rec.old && { ...rec.old, score: rec.old.score * 0.85, stale: true });
+    if (!eff) continue; rec.eff = eff;
+    const add = (k, v, isPrim) => {
+      if (score[k] == null || v > score[k]) { score[k] = v; driver[k] = { rec, prim: isPrim }; }
+      if (isPrim && (!prim[k] || eff.score > prim[k].eff.score)) prim[k] = rec;
+    };
+    add(rec.d.part, eff.score * (rec.d.pf ?? 1), true);
+    for (const k in (rec.d.sec || {})) add(k, eff.score * rec.d.sec[k], false);
+  }
+  const sc = Object.fromEntries(PARTS.map(p => [p.k, score[p.k] ?? null]));
+  const S = PARTS.reduce((a, p) => a + p.w * (sc[p.k] ?? 0), 0);
+  const ffmi = sex === 'f' ? 14 + S * 0.06 : 17 + S * 0.07;
+  const lbm = ffmi * h * h;
+  const smm = lbm * (sex === 'f' ? 0.48 : 0.52);
+  const bf = prof.weight ? Math.max(4, Math.min(55, (bw - lbm) / bw * 100)) : null;
+  return { sc, S, ffmi, lbm, smm, bf, bw, sex, vol, driver, prim, recs, unknown:[...unknown], last, sessions };
+}
+
+// 弱点の優先度と処方
+function weakList(A){
+  const measured = PARTS.map(p => A.sc[p.k]).filter(v => v != null);
+  const ref = measured.length ? measured.reduce((a,b) => a+b, 0) / measured.length : 30;
+  const totVol = Object.values(A.vol).reduce((a,b) => a+b, 0) || 1;
+  return PARTS.map(p => {
+    const s = A.sc[p.k], wk = A.vol[p.k] / 4, share = A.vol[p.k] / totVol;
+    const lowVol = share < p.w * 0.5;
+    const pri = (s == null ? 40 : ref - s) + (lowVol ? 12 : 0) + (A.prim[p.k] ? 0 : 6);
+    return { p, s, wk, lowVol, gap: s == null ? null : s - ref, pri };
+  }).sort((a,b) => b.pri - a.pri);
+}
+function roundW(kg){ const st = kg < 20 ? 1 : 2.5; return Math.max(st, Math.round(kg / st) * st); }
+function prescribe(A, k){
+  const rec = A.prim[k];
+  if (rec && rec.eff) {
+    const e = rec.eff, nx = nextRank(e.score), tgt = nx ? nx.min : 100;
+    const v = stdInv(tgt, e.std);
+    if (e.kind === 'w') {
+      const t1 = v * A.bw;
+      return `🎯 <b style="font-size:13px;color:var(--text)">${rec.name}</b>：推定1RM ${Math.round(e.rm)}kg → ${nx ? nx.n : '最高'}ライン ${Math.round(t1)}kg<br>👉 10回×3セットで <b>${roundW(t1 * 0.75)}kg</b> を目標`;
+    }
+    if (e.kind === 'time') return `🎯 <b style="font-size:13px;color:var(--text)">${rec.name}</b>：最長 ${fmtSec(e.x)} → ${nx ? nx.n : '最高'}ライン<br>👉 <b>${fmtSec(Math.ceil(v))}</b> キープを目標`;
+    return `🎯 <b style="font-size:13px;color:var(--text)">${rec.name}</b>：最大 ${Math.round(e.x)}回 → ${nx ? nx.n : '最高'}ライン<br>👉 <b>${Math.ceil(v)}回</b> を目標`;
+  }
+  const d = EXI[DEFAULT_EX[k]], std = adjStd(d.std, d.part, d.mode === 'w' ? 'w' : d.mode, A.sex), v = stdInv(30, std);
+  if (d.mode === 'w') return `🆕 まず「${d.label}」をメニューに追加<br>👉 10回×3セット <b>${roundW(v * A.bw * 0.75)}kg</b> から（限界まで）`;
+  return `🆕 まず「${d.label}」をメニューに追加<br>👉 <b>${Math.ceil(v)}回</b>×3セットから`;
+}
+
+// ---------- 体格イメージ（パラメトリックSVG） ----------
+const P = (x, y) => x.toFixed(1) + ',' + y.toFixed(1);
+function capsule(a, b, r1, r2, bulge = 0){
+  const [x1,y1] = a, [x2,y2] = b, dx = x2-x1, dy = y2-y1, L = Math.hypot(dx,dy) || 1, nx = -dy/L, ny = dx/L;
+  const mx = (x1+x2)/2, my = (y1+y2)/2, rm = ((r1+r2)/2 + bulge) * 1.25;
+  return `M${P(x1+nx*r1,y1+ny*r1)} Q${P(mx+nx*rm,my+ny*rm)} ${P(x2+nx*r2,y2+ny*r2)} A${r2.toFixed(1)} ${r2.toFixed(1)} 0 0 0 ${P(x2-nx*r2,y2-ny*r2)} Q${P(mx-nx*rm,my-ny*rm)} ${P(x1-nx*r1,y1-ny*r1)} A${r1.toFixed(1)} ${r1.toFixed(1)} 0 0 0 ${P(x1+nx*r1,y1+ny*r1)}Z`;
+}
+function bodyGeom(sc){
+  const t = k => Math.max(0, Math.min(1, (sc[k] ?? 8) / 100));
+  const tSh = t('shoulder'), tCh = t('chest'), tBk = t('back'), tQ = t('quads'), tH = t('hams'), tC = t('core');
+  const tArm = (t('biceps') + t('triceps')) / 2, tLeg = (tQ + tH) / 2;
+  const g = { neck: 8.5+3.5*tBk, sh: 39+12*tSh+3*tBk, lat: 29+10*tBk+2*tCh, wa: 24.5+1.5*tC, hip: 29.5+3*tLeg,
+    deltR: 9.5+6*tSh, armR: 7.5+5.5*tArm, foreR: 6.2+2.8*tArm, thR: 13.5+8.5*tLeg, calfR: 8+4.5*tLeg, chW: 20+8*tCh,
+    tArm, tLeg, tQ, tH, tC };
+  g.J = [100+g.sh-5, 95]; g.E = [100+g.sh+5, 158]; g.W = [100+g.sh+10, 210];
+  g.H = [100+g.hip-13, 206]; g.K = [100+17+2*tLeg, 292]; g.A = [100+15, 368];
+  return g;
+}
+function mirrorPt(p){ return [200 - p[0], p[1]]; }
+function silhouette(g){
+  const R = x => 100 + x, L = x => 100 - x;
+  const torso = `M${P(L(g.neck),60)} L${P(R(g.neck),60)} Q${P(R(g.neck+5),76)} ${P(R(g.sh-9),80)} Q${P(R(g.sh+1),83)} ${P(R(g.sh-1),100)} L${P(R(g.lat),120)} Q${P(R(g.lat-3),152)} ${P(R(g.wa),180)} Q${P(R(g.hip+2),190)} ${P(R(g.hip),206)} L${P(R(4),218)} L${P(L(4),218)} L${P(L(g.hip),206)} Q${P(L(g.hip+2),190)} ${P(L(g.wa),180)} Q${P(L(g.lat-3),152)} ${P(L(g.lat),120)} L${P(L(g.sh-1),100)} Q${P(L(g.sh+1),83)} ${P(L(g.sh-9),80)} Q${P(L(g.neck+5),76)} ${P(L(g.neck),60)}Z`;
+  const out = [torso];
+  for (const side of [1, -1]) {
+    const f = p => side === 1 ? p : mirrorPt(p);
+    out.push(capsule(f(g.J), f(g.E), g.armR, g.armR*.72, 1.5*g.tArm));
+    out.push(capsule(f(g.E), f(g.W), g.foreR, g.foreR*.6, 1));
+    out.push(capsule(f(g.H), f(g.K), g.thR, g.thR*.55, 2.5*g.tQ));
+    out.push(capsule(f([g.K[0], g.K[1]+4]), f(g.A), g.calfR*.8, 4.5, 1.5+2.5*g.tLeg));
+  }
+  return out;
+}
+function bodySVG(sc, view, ghostSc, sel){
+  const g = bodyGeom(sc), R = x => 100 + x, L = x => 100 - x;
+  const legAvg = (sc.quads == null && sc.hams == null) ? null : ((sc.quads ?? 0) + (sc.hams ?? 0)) / 2;
+  const armAvg = (sc.biceps == null && sc.triceps == null) ? null : ((sc.biceps ?? 0) + (sc.triceps ?? 0)) / 2;
+  const mus = (d, part, val, extra = '') => {
+    const v = val === undefined ? sc[part] : val;
+    const glow = v != null && v >= 60 ? ' filter="url(#glow)"' : '';
+    const dash = v == null ? ' stroke-dasharray="2 2" fill-opacity=".45"' : '';
+    return `<path class="mus${sel === part ? ' sel' : ''}" data-p="${part}" d="${d}" fill="${colOf(v)}"${glow}${dash} ${extra}/>`;
+  };
+  const ell = (cx, cy, rx, ry, rot = 0) => { // 楕円をpathで
+    const c = Math.cos(rot*Math.PI/180), s = Math.sin(rot*Math.PI/180);
+    const p1 = [cx - rx*c, cy - rx*s], p2 = [cx + rx*c, cy + rx*s];
+    return `M${P(...p1)} A${rx.toFixed(1)} ${ry.toFixed(1)} ${rot} 1 0 ${P(...p2)} A${rx.toFixed(1)} ${ry.toFixed(1)} ${rot} 1 0 ${P(...p1)}Z`;
+  };
+  let base = silhouette(g).map(d => `<path d="${d}" fill="url(#skin)" stroke="#475569" stroke-width="1"/>`).join('');
+  base += `<path d="M${P(L(g.neck),48)} L${P(R(g.neck),48)} L${P(R(g.neck),66)} L${P(L(g.neck),66)}Z" fill="url(#skin)"/>`;
+  base += `<path d="${ell(100,34,14,17)}" fill="url(#skin)" stroke="#475569"/>`;
+  for (const side of [1,-1]) {
+    const f = p => side === 1 ? p : mirrorPt(p);
+    base += `<path d="${ell(...f([g.W[0]+1, g.W[1]+11]), 5.5, 8.5)}" fill="url(#skin)" stroke="#475569"/>`;
+    base += `<path d="${ell(...f([g.A[0]+3, g.A[1]+7]), 9, 4.5)}" fill="url(#skin)" stroke="#475569"/>`;
+  }
+  let m = '';
+  for (const side of [1,-1]) {
+    const f = p => side === 1 ? p : mirrorPt(p);
+    const X = x => side === 1 ? R(x) : L(x);
+    if (view === 'front') {
+      m += mus(`M${P(X(g.neck),64)} Q${P(X(g.neck+6),74)} ${P(X(g.sh-10),80)} L${P(X(g.neck+2),79)}Z`, 'back');
+      m += mus(`M${P(X(1),90)} Q${P(X(g.chW*.6),81)} ${P(X(g.chW),90)} Q${P(X(g.chW+5),106)} ${P(X(g.chW-3),118)} Q${P(X(g.chW*.45),127)} ${P(X(1),121)}Z`, 'chest');
+      m += mus(`M${P(X(g.lat-2),124)} Q${P(X(g.lat-5),152)} ${P(X(g.wa-1),178)} L${P(X(13.5),180)} L${P(X(13.5),126)}Z`, 'core', undefined, 'opacity=".75"');
+      const aw = 8.5 + 2*g.tC;
+      for (const [y, hh] of [[127,13],[143,13],[159,13],[175,10]]) {
+        const x0 = side === 1 ? 101.5 : 98.5 - aw;
+        m += mus(`M${P(x0,y+3)} Q${P(x0,y)} ${P(x0+3,y)} L${P(x0+aw-3,y)} Q${P(x0+aw,y)} ${P(x0+aw,y+3)} L${P(x0+aw,y+hh-3)} Q${P(x0+aw,y+hh)} ${P(x0+aw-3,y+hh)} L${P(x0+3,y+hh)} Q${P(x0,y+hh)} ${P(x0,y+hh-3)}Z`, 'core', undefined, `opacity="${(.45+.55*g.tC).toFixed(2)}"`);
+      }
+      m += mus(capsule(f([g.J[0]+1, g.J[1]+12]), f([g.E[0]-1, g.E[1]-6]), g.armR*.78, g.armR*.5, 2*g.tArm), 'biceps');
+      m += mus(capsule(f([g.E[0]+.5, g.E[1]+4]), f([g.W[0]-1, g.W[1]-12]), g.foreR*.75, g.foreR*.4, .5), 'biceps', armAvg, 'opacity=".55"');
+      m += mus(ell(...f([g.J[0]+1, g.J[1]+3]), g.deltR, g.deltR*1.2, side*-12), 'shoulder');
+      m += mus(capsule(f([g.H[0]+1, g.H[1]+6]), f([g.K[0], g.K[1]-9]), g.thR*.82, g.thR*.42, 2.5*g.tQ), 'quads');
+      m += mus(capsule(f([g.K[0]-1, g.K[1]+10]), f([g.A[0], g.A[1]-16]), g.calfR*.55, 2.5, 1), 'quads', legAvg, 'opacity=".6"');
+    } else {
+      m += mus(`M${P(X(1),58)} Q${P(X(g.neck+4),70)} ${P(X(g.sh-8),84)} L${P(X(10),100)} L${P(X(1),128)}Z`, 'back');
+      m += mus(`M${P(X(10),104)} L${P(X(g.lat-1),120)} Q${P(X(g.lat-4),150)} ${P(X(g.wa),176)} L${P(X(8),162)}Z`, 'back');
+      const ex0 = side === 1 ? 102 : 91;
+      m += mus(`M${P(ex0,148)} Q${P(ex0+3.5,140)} ${P(ex0+7,148)} L${P(ex0+7,196)} L${P(ex0,196)}Z`, 'core');
+      m += mus(capsule(f([g.J[0]+1, g.J[1]+10]), f([g.E[0]-1, g.E[1]-4]), g.armR*.82, g.armR*.55, 1.5*g.tArm), 'triceps');
+      m += mus(capsule(f([g.E[0]+.5, g.E[1]+4]), f([g.W[0]-1, g.W[1]-12]), g.foreR*.75, g.foreR*.4, .5), 'triceps', armAvg, 'opacity=".55"');
+      m += mus(ell(...f([g.J[0]+1, g.J[1]+3]), g.deltR, g.deltR*1.15, side*-12), 'shoulder');
+      m += mus(capsule(f([g.H[0]+1, g.H[1]+14]), f([g.K[0], g.K[1]-8]), g.thR*.8, g.thR*.42, 2*g.tH), 'hams');
+      m += mus(ell(...f([114, 208]), 14+4*g.tH, 13+3*g.tH), 'hams');
+      m += mus(capsule(f([g.K[0], g.K[1]+8]), f([g.A[0], g.A[1]-22]), g.calfR*.78, 3, 2+2.5*g.tLeg), 'hams', legAvg);
+    }
+  }
+  let ghost = '';
+  if (ghostSc) ghost = silhouette(bodyGeom(ghostSc)).map(d => `<path d="${d}" fill="none" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>`).join('');
+  return `<svg viewBox="0 12 200 376" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26344d"/><stop offset="1" stop-color="#131c2e"/></linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="100" cy="382" rx="52" ry="5" fill="rgba(34,211,238,.18)"/>
+    ${base}<g>${m}</g><g pointer-events="none">${ghost}</g>
+  </svg>`;
+}
+
+// ---------- レーダー ----------
+function radarSVG(cur, prev){
+  const N = PARTS.length, cx = 140, cy = 122, R = 84;
+  const pt = (i, v) => { const a = -Math.PI/2 + i*2*Math.PI/N, r = R*Math.max(0, Math.min(100, v ?? 0))/100; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; };
+  let s = '';
+  for (const lv of [20,40,60,80,100]) s += `<polygon points="${PARTS.map((_,i) => P(...pt(i,lv))).join(' ')}" fill="none" stroke="${lv===60?'rgba(34,197,94,.45)':'#334155'}" stroke-width="${lv===60?1.2:.8}"${lv===60?' stroke-dasharray="3 3"':''}/>`;
+  PARTS.forEach((p,i) => {
+    const [x,y] = pt(i,100), [lx,ly] = pt(i,122);
+    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#334155" stroke-width=".8"/>`;
+    s += `<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" fill="${cur[p.k]==null?'#64748b':'#cbd5e1'}" font-size="11" font-weight="700" text-anchor="middle">${p.n}</text>`;
+  });
+  if (prev) s += `<polygon points="${PARTS.map((p,i) => P(...pt(i, prev[p.k]))).join(' ')}" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+  s += `<polygon points="${PARTS.map((p,i) => P(...pt(i, cur[p.k]))).join(' ')}" fill="url(#rg)" stroke="#22d3ee" stroke-width="2" filter="url(#glow2)"/>`;
+  PARTS.forEach((p,i) => { const [x,y] = pt(i, cur[p.k]); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${colOf(cur[p.k])}" stroke="#0b1222" stroke-width="1.5"/>`; });
+  return `<svg viewBox="0 0 280 250" style="width:100%;height:auto"><defs>
+    <radialGradient id="rg"><stop offset="0" stop-color="rgba(34,211,238,.05)"/><stop offset="1" stop-color="rgba(34,211,238,.35)"/></radialGradient>
+    <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>${s}</svg>`;
+}
+function emblemSVG(S, rk){
+  const pts = [...Array(6)].map((_,i) => { const a = Math.PI/6 + i*Math.PI/3; return P(50 + 44*Math.cos(a), 50 + 44*Math.sin(a)); }).join(' ');
+  return `<svg viewBox="0 0 100 100" width="96" height="96" style="flex:none"><defs>
+    <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${rk.c}"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <filter id="eglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <polygon points="${pts}" fill="#0b1222" stroke="url(#eg)" stroke-width="4" filter="url(#eglow)"/>
+    <text x="50" y="40" fill="#94a3b8" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="2">BODY Lv</text>
+    <text x="50" y="70" fill="#fff" font-size="32" font-weight="900" text-anchor="middle">${Math.floor(S)}</text>
+  </svg>`;
+}
+
+// ---------- サンプルデータ（デモ表示用・保存しない） ----------
+function makeSample(){
+  const out = { sessions: [], exMap: {} };
+  for (let i = 0; i < 12; i++) {
+    const date = addDays('2026-09-12', i*7);
+    const w = (b, inc) => Math.round((b + inc*i) * 2) / 2;
+    out.sessions.push({ date, condition: '', exercises: [
+      { name:'ベンチプレス', measure:'reps', load:'weight', sets:[{v:w(50,1.5),r:10},{v:w(50,1.5),r:9},{v:w(50,1.5),r:8}] },
+      { name:'ラットプルダウン', measure:'reps', load:'weight', sets:[{v:w(38,.8),r:10},{v:w(38,.8),r:10},{v:w(38,.8),r:9}] },
+      { name:'ショルダープレス(マシン)', measure:'reps', load:'weight', sets:[{v:w(25,1),r:10},{v:w(25,1),r:9},{v:w(25,1),r:8}] },
+      { name:'レッグプレス', measure:'reps', load:'weight', sets:[{v:w(110,5),r:12},{v:w(110,5),r:10},{v:w(110,5),r:10}] },
+      { name:'ダンベルカール', measure:'reps', load:'weight', sets:[{v:w(8,.25),r:10},{v:w(8,.25),r:10},{v:w(8,.25),r:8}] },
+      { name:'プランク', measure:'time', load:'body', sets:[{sec:60+5*i},{sec:50+5*i}] },
+    ]});
+  }
+  return out;
+}
+const SAMPLE_PROF = { sex:'m', height:172, weight:72 };
+
+// ---------- 画面 ----------
+let anaDemo = false, bodyView = 'front', showGhost = true, selPart = null, profEdit = false, lastA = null;
+function renderAnalysis(){
+  const el = $('anaBody'); if (!el) return;
+  const data = anaDemo ? (window._sample || (window._sample = makeSample())) : db;
+  const prof = anaDemo ? SAMPLE_PROF : (db.profile || {});
+  const profOk = prof.height > 0 && prof.weight > 0;
+  let h = '';
+  if (anaDemo) h += `<div class="demo-banner">🧪 サンプルデータで表示中<button data-act="demo-off">自分の記録に戻す</button></div>`;
+  // プロフィール
+  if (!anaDemo && (!profOk || profEdit)) {
+    const p = db.profile || {};
+    h += `<div class="card"><div class="eyebrow">PROFILE</div><h2>体重・身長を教えてください</h2>
+      <p class="muted" style="margin-top:-6px">筋力を体重比で評価し、身長から筋肉量を推定します。</p>
+      <div class="seg" id="sexSel"><button data-sex="m" class="${p.sex !== 'f' ? 'active' : ''}">男性</button><button data-sex="f" class="${p.sex === 'f' ? 'active' : ''}">女性</button></div>
+      <div class="row" style="margin-top:10px"><div><label>身長 (cm)</label><input id="pfH" type="number" inputmode="decimal" value="${p.height ?? ''}" placeholder="172"></div>
+      <div><label>体重 (kg)</label><input id="pfW" type="number" inputmode="decimal" value="${p.weight ?? ''}" placeholder="70"></div></div>
+      <button class="btn" data-act="prof-save" style="margin-top:12px">保存して分析する</button>
+      ${!profOk ? `<button class="btn ghost sm" data-act="demo-on" style="margin-top:8px">先にサンプルで見てみる</button>` : ''}</div>`;
+    if (!profOk) { el.innerHTML = h; return; }
+  }
+  const A = analyze(data, prof); lastA = A;
+  if (!A || !Object.values(A.sc).some(v => v != null)) {
+    h += `<div class="card" style="text-align:center"><div class="eyebrow">BODY SCAN</div><p>筋トレの記録が入ると、部位ごとの発達度と体格イメージがここに表示されます。</p>
+      <button class="btn" data-act="demo-on">サンプルデータで見てみる</button></div>`;
+    el.innerHTML = h; return;
+  }
+  const prevA = analyze(data, prof, addDays(A.last, -30));
+  const rk = rankOf(A.S), nx = nextRank(A.S);
+  const pct = nx ? (A.S - rk.min) / (nx.min - rk.min) * 100 : 100;
+  const dS = prevA ? A.S - prevA.S : null;
+  // ヒーロー
+  h += `<div class="hero"><div class="eyebrow">BODY SCAN ・ ${A.last.replace(/-/g,'.')} 時点</div>
+    <div class="top">${emblemSVG(A.S, rk)}
+      <div style="flex:1;min-width:0">
+        <div class="rk" style="color:${rk.c}">${rk.n}</div>
+        <div class="lv">総合スコア <b>${A.S.toFixed(1)}</b>${dS != null ? ` <span class="${dS >= 0 ? 'up' : 'down'}">${dS >= 0 ? '▲+' : '▼'}${dS.toFixed(1)}</span> <span style="font-size:11px">/30日</span>` : ''}</div>
+        <div class="bar"><i style="width:${pct.toFixed(0)}%;background:linear-gradient(90deg,${rk.c},${nx ? nx.c : rk.c})"></i></div>
+        <div class="muted" style="font-size:12px">${nx ? `「${nx.n}」まであと <b style="color:#fff">${(nx.min - A.S).toFixed(1)}</b> pt` : '最高ランク到達！'}</div>
+      </div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${A.smm.toFixed(1)}<small>kg</small></div><div class="l">推定 骨格筋量</div></div>
+      <div class="kpi"><div class="v">${A.lbm.toFixed(1)}<small>kg</small></div><div class="l">推定 除脂肪量</div></div>
+      <div class="kpi"><div class="v">${A.ffmi.toFixed(1)}</div><div class="l">推定 FFMI</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+      <span class="muted" style="font-size:12px">${prof.sex === 'f' ? '女性' : '男性'} ${prof.height}cm / ${prof.weight}kg${A.bf != null ? ` ・ 推定体脂肪 ${A.bf.toFixed(0)}%` : ''}</span>
+      ${anaDemo ? '' : `<button class="btn ghost sm" data-act="prof-edit" style="padding:5px 10px;font-size:12px">体重を更新</button>`}
+    </div></div>`;
+  // 体格イメージ
+  const best = Math.max(...PARTS.map(p => A.sc[p.k] ?? 0));
+  const ghostV = Math.max(best, nx ? nx.min : 100), ghostSc = Object.fromEntries(PARTS.map(p => [p.k, ghostV]));
+  h += `<div class="card"><div class="chead"><div><div class="eyebrow">PHYSIQUE</div><h2>推定体格イメージ</h2></div>
+      <div class="seg mini"><button data-act="view-front" class="${bodyView==='front'?'active':''}">前面</button><button data-act="view-back" class="${bodyView==='back'?'active':''}">背面</button></div></div>
+    <div class="bodybox"><div class="scan"></div>${bodySVG(A.sc, bodyView, showGhost ? ghostSc : null, selPart)}</div>
+    <div class="legend">${RANKS.map(r => `<span style="background:${r.c}">${r.n}</span>`).join('')}<span style="background:#475569;color:#cbd5e1">未計測</span></div>
+    <label class="chk"><input type="checkbox" data-act="ghost" ${showGhost ? 'checked' : ''}> 紫の点線＝全部位を${Math.round(ghostV)}pt（${rankOf(ghostV).n}）にそろえた目標体格</label>
+    <div class="pinfo" id="pinfo">${partInfo(A, selPart)}</div></div>`;
+  // 弱点
+  const wl = weakList(A).slice(0, 3);
+  h += `<div class="card"><div class="eyebrow">PRIORITY</div><h2>🔥 伸ばすべき部位 TOP3</h2>
+    ${wl.map((w, i) => { const c = colOf(w.s); const why = [];
+      if (w.s == null) why.push('記録がまだない部位'); else if (w.gap < -3) why.push(`全体平均より ${w.gap.toFixed(0)}pt`);
+      if (!A.prim[w.p.k] && w.s != null) why.push('補助的にしか鍛えられていない');
+      why.push(`直近4週 週${w.wk.toFixed(1)}セット${w.lowVol ? '（少なめ）' : ''}`);
+      return `<div class="weak" style="--c:${c}"><div class="wh"><span class="no">${i+1}</span><span class="wn">${w.p.n}</span>
+        <span class="badge" style="background:${c}">${w.s == null ? '未計測' : rankOf(w.s).n + ' ' + Math.round(w.s)}</span></div>
+        <div class="why">${why.join(' ・ ')}</div><div class="rx">${prescribe(A, w.p.k)}</div></div>`; }).join('')}
+  </div>`;
+  // レーダー & バランス
+  const avg = ks => ks.reduce((a,k) => a + (A.sc[k] ?? 0), 0) / ks.length;
+  const push = avg(['chest','shoulder','triceps']), pull = avg(['back','biceps']);
+  const up = avg(['chest','back','shoulder','biceps','triceps']), lo = avg(['quads','hams']);
+  const meter = (a, b, la, lb) => { const r = (a + b) ? a / (a + b) : .5; const d = a - b;
+    const msg = Math.abs(d) < 8 ? '<span class="up">バランス良好</span>' : `<span class="down">${d > 0 ? lb : la}が ${Math.abs(d).toFixed(0)}pt 不足</span>`;
+    return `<div class="mrow"><span>${la} ${a.toFixed(0)}</span>${msg}<span>${lb} ${b.toFixed(0)}</span></div><div class="meter"><em></em><i style="left:${(r*100).toFixed(0)}%"></i></div>`; };
+  h += `<div class="card"><div class="eyebrow">BALANCE</div><h2>部位バランス</h2>
+    ${radarSVG(A.sc, prevA ? prevA.sc : null)}
+    <div class="muted" style="text-align:center;font-size:11px;margin:-4px 0 12px">実線＝現在 ／ 灰点線＝30日前 ／ 緑点線＝中級ライン</div>
+    ${meter(push, pull, '押す', '引く')}<div style="height:12px"></div>${meter(up, lo, '上半身', '下半身')}</div>`;
+  // 部位別一覧
+  h += `<div class="card"><div class="eyebrow">DETAIL</div><h2>部位別スコア</h2>
+    ${PARTS.map(p => { const s = A.sc[p.k], dr = A.driver[p.k];
+      let sub = 'データなし';
+      if (dr) { const e = dr.rec.eff; sub = `${dr.rec.name}${dr.prim ? '' : '（補助）'}・` + (e.kind === 'w' ? `推定1RM ${Math.round(e.rm)}kg` : e.kind === 'time' ? `最長${fmtSec(e.x)}` : `最大${Math.round(e.x)}回`) + (e.stale ? '・90日以上前' : ''); }
+      return `<div class="prow" data-act="sel" data-p="${p.k}"><span>${p.n}</span><div class="pb"><i style="width:${s ?? 0}%;background:${colOf(s)}"></i></div><span class="sc" style="color:${colOf(s)}">${s == null ? '—' : Math.round(s)}</span><div class="sub">${s == null ? '' : rankOf(s).n + ' ・ '}${sub}</div></div>`; }).join('')}</div>`;
+  // 種目の部位割当
+  const names = [...new Set(data.sessions.flatMap(s => s.exercises.filter(e => exLoad(e) !== 'speed').map(e => e.name)))];
+  h += `<div class="card"><details ${A.unknown.length ? 'open' : ''}><summary>🔧 種目の判定（${A.unknown.length ? `<span class="down">未判定 ${A.unknown.length}件</span>` : '自動判定OK'}）</summary>
+    <p class="muted">種目名から自動で部位を判定しています。違う場合や未判定の種目は、近い種目タイプを選んでください。</p>
+    ${names.map(n => { const cur = (data.exMap || {})[n] || ''; const auto = classify(n, {});
+      return `<div class="mapitem"><span class="nm">${n}</span><select data-map="${encodeURIComponent(n)}" ${anaDemo ? 'disabled' : ''}>
+        <option value=""${cur === '' ? ' selected' : ''}>自動: ${auto ? EXI[auto].label : '未判定'}</option>
+        ${EX_DB.map(d => `<option value="${d.id}"${cur === d.id ? ' selected' : ''}>${d.label}（${PN[d.part]}）</option>`).join('')}
+        <option value="none"${cur === 'none' ? ' selected' : ''}>対象外にする</option></select></div>`; }).join('')}
+  </details></div>`;
+  h += `<p class="note">※ 筋肉量・体格は、記録の推定1RM（Epley式: 重量×(1+回数/30)）を体重比の一般的な筋力基準と比べて算出した<b>目安</b>です。体組成計の実測値とは異なります。直近90日のベスト記録を使い、それより古い記録は15%割り引いて評価します。</p>`;
+  if (!anaDemo) h += `<button class="btn ghost sm" data-act="demo-on" style="display:block;margin:6px auto 20px">サンプルデータで表示を試す</button>`;
+  el.innerHTML = h;
+}
+function partInfo(A, k){
+  if (!k) return `<span class="muted">👆 体の部位をタップすると詳細を表示</span>`;
+  const s = A.sc[k], dr = A.driver[k], c = colOf(s);
+  const line = dr ? (() => { const e = dr.rec.eff; return `${dr.rec.name}${dr.prim ? '' : '（補助）'}：` + (e.kind === 'w' ? `推定1RM <b>${Math.round(e.rm)}kg</b>（体重×${e.x.toFixed(2)}）` : e.kind === 'time' ? `最長 <b>${fmtSec(e.x)}</b>` : `最大 <b>${Math.round(e.x)}回</b>`); })() : 'まだこの部位の種目記録がありません';
+  return `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">${PN[k]}</b>
+    <span class="badge" style="background:${c}">${s == null ? '未計測' : rankOf(s).n + ' ' + Math.round(s)}</span></div>
+    <div style="margin-top:4px">${line}</div>
+    <div class="muted" style="margin-top:6px">${prescribe(A, k)}</div>`;
+}
+// 体格タブのイベント（委譲）
+document.addEventListener('click', ev => {
+  const root = $('anaBody'); if (!root || !root.contains(ev.target)) return;
+  const sx = ev.target.closest('#sexSel button');
+  if (sx) { document.querySelectorAll('#sexSel button').forEach(b => b.classList.toggle('active', b === sx)); return; }
+  const musEl = ev.target.closest('.mus');
+  if (musEl) { selPart = selPart === musEl.dataset.p ? null : musEl.dataset.p; renderAnalysis(); return; }
+  const t = ev.target.closest('[data-act]'); if (!t) return;
+  const act = t.dataset.act;
+  if (act === 'demo-on') { anaDemo = true; selPart = null; renderAnalysis(); window.scrollTo(0,0); }
+  else if (act === 'demo-off') { anaDemo = false; selPart = null; renderAnalysis(); window.scrollTo(0,0); }
+  else if (act === 'view-front' || act === 'view-back') { bodyView = act.slice(5); renderAnalysis(); }
+  else if (act === 'ghost') { showGhost = t.checked; renderAnalysis(); }
+  else if (act === 'prof-edit') { profEdit = true; renderAnalysis(); window.scrollTo(0,0); }
+  else if (act === 'sel') { selPart = t.dataset.p; renderAnalysis(); document.querySelector('.bodybox')?.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  else if (act === 'prof-save') {
+    const hgt = parseFloat($('pfH').value), wgt = parseFloat($('pfW').value);
+    if (!(hgt > 100 && hgt < 250) || !(wgt > 25 && wgt < 250)) { toast('身長と体重を入力'); return; }
+    const sex = document.querySelector('#sexSel button.active')?.dataset.sex || 'm';
+    db.profile = { sex, height: hgt, weight: wgt, updated: todayStr() }; save();
+    profEdit = false; renderAnalysis(); toast('保存しました');
+  }
+});
+document.addEventListener('change', ev => {
+  const s = ev.target.closest('#anaBody select[data-map]'); if (!s) return;
+  const n = decodeURIComponent(s.dataset.map);
+  db.exMap = db.exMap || {};
+  if (s.value) db.exMap[n] = s.value; else delete db.exMap[n];
+  save(); renderAnalysis(); toast('判定を更新しました');
+});
+
+// ---- 初期化 ----
+function init() {
+  $('buildLabel').textContent = BUILD;
+  $('logDate').value = todayStr();
+  setMeasure('reps'); setLoad('weight'); // 初期状態（空セット3行を用意）
+  refreshAll();
+
+  document.querySelectorAll('#measureSel button').forEach(b => b.onclick = () => setMeasure(b.dataset.m));
+  document.querySelectorAll('#loadSel button').forEach(b => b.onclick = () => setLoad(b.dataset.l));
+  $('logDate').addEventListener('change', renderSavedToday);
+  $('exInput').addEventListener('input', () => { showPrev(); openSuggest(); });
+  $('exInput').addEventListener('focus', openSuggest);
+  $('exInput').addEventListener('blur', () => setTimeout(closeSuggest, 150));
+  $('addSet').onclick = () => addSetRow();
+  $('addEx').onclick = addExerciseToDraft;
+  $('saveSession').onclick = saveSession;
+  $('clearDraft').onclick = () => { if(confirm('下書きを破棄しますか？')){draft=[];renderDraft();} };
+  $('filterEx').onchange = renderHist;
+  $('statEx').onchange = renderStat;
+  $('exportBtn').onclick = exportData;
+  $('importFile').onchange = e => e.target.files[0] && importData(e.target.files[0]);
+  $('wipeBtn').onclick = () => { if(confirm('本当にすべて削除しますか？元に戻せません')){db={sessions:[],profile:db.profile,exMap:db.exMap};save();refreshAll();toast('削除しました');} };
+  document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+}
+init();
+</script>
+</body>
+</html>
